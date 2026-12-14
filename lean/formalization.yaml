@@ -1,0 +1,162 @@
+version: v0.4
+project:
+  name: Rank-two differential-operator Hochschild trace and minimal cobar linear lower bounds over F_2
+  description: >-
+    Lean proves CobarTrace.rank_two_hochschild_trace_growth, extending the
+    algebraic calculation in Lemma 6.3(2) of Reversible Finsler Metrics
+    Guarantee Infinitely Many Closed Geodesics on Projective Spaces and Exotic
+    Spheres to every integer q ≥ 2 and both lam ∈ F_2 on the graded free
+    associative algebra CobarAlg = F_2<a, z, t> (|a| = 1, |z| = q - 1,
+    |t| = q + 1). It establishes existence, uniqueness among derivations,
+    degree-(-1) homogeneity, and d^2 = 0 for d(a) = 0, d(z) = 0, and
+    d(t) = [a, z] + lam * a^q; proves at lam = 1 that every commutative
+    F_2-algebra projection killing im d satisfies phi(a)^q = 0 and collapses
+    azDegSubmodule q n to dimension at most 1 when R is reduced; proves at
+    lam = 1 that the 2x2 representation rankTwoRep q over F_2[x^2, y] modeling
+    a -> x and z -> y + x^q (d/dx) kills im d identically and its matrix trace
+    kills hochschildB0 d = im d + span[A, A] (the subspace of internal
+    boundaries and commutators, i.e., the bar-length-zero projection of total
+    Hochschild boundaries) with exact leading y-degree j - 1 on a^i z^j for odd
+    j and odd i + q; and proves for every m >= 1 linear independence in
+    CobarAlg / hochschildB0 d of floor((floor(2m/(q-1)) + 1)/2) odd-j cycle
+    words (empty when 2m < q - 1; all floor(2m/(q-1)) + 1 words at lam = 0),
+    yielding unbounded linear lower bounds as m -> infinity. The higher-bar
+    Hochschild complex, Adams' cobar quasi-isomorphism to chains on based loops,
+    the identification with free-loop homology, Finsler Morse theory, manifold
+    closed-geodesic theorems, and 17 supporting library declarations remain
+    outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AT, math.RA, math.DG]
+  msc2020: [16E40, 55P35, 53C22]
+sources:
+- title: Reversible Finsler Metrics Guarantee Infinitely Many Closed Geodesics on Projective Spaces and Exotic Spheres
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25177380
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25177380
+  relationship: formalizes
+  note: >-
+    Public v1.02 TeX, lines 933–959 (Lemma 6.3(2), Rank-two trace test). The
+    comparison extends the algebraic calculation from q ∈ {3, 4} to all q ≥ 2
+    and both lam ∈ F_2, constructs the graded DGA derivation with d^2 = 0,
+    proves the reduced commutative-projection obstruction at lam = 1, and
+    establishes unbounded linear lower bounds modulo internal boundaries and
+    commutators.
+- title: "Adams' cobar construction as a monoidal E_infty-coalgebra model of the based loop space"
+  authors: [Anibal M. Medina-Mardones, Manuel Rivera]
+  id: 10.1017/fms.2024.50
+  type: paper
+  location: https://doi.org/10.1017/fms.2024.50
+  relationship: background
+  note: Background on Adams' cobar construction modeling based loop spaces over F_2.
+- title: Periodic geodesics on compact Riemannian manifolds
+  authors: [Detlef Gromoll, Wolfgang Meyer]
+  id: 10.4310/jdg/1214429070
+  type: paper
+  location: https://doi.org/10.4310/jdg/1214429070
+  relationship: background
+  note: Classical theorem connecting unbounded free-loop Betti numbers to infinitely many closed geodesics.
+- title: The homology theory of the closed geodesic problem
+  authors: [Micheline Vigué-Poirrier, Dennis Sullivan]
+  id: 10.4310/jdg/1214433729
+  type: paper
+  location: https://doi.org/10.4310/jdg/1214433729
+  relationship: background
+  note: Background on rational free-loop homology growth and the closed geodesic problem.
+related_formalizations:
+- id: lean/ReversibleFinsler/Core/Basic.lean
+  relationship: adapts
+  note: Characteristic-two commutator, internal-boundary/commutator quotient, and 2x2 polynomial matrix definitions.
+- id: lean/ReversibleFinsler/Theorems/T10_RankTwoTrace.lean
+  relationship: extends
+  note: >-
+    Extends the q ∈ {3, 4}, lam = 1 rank-two trace computation in
+    ReversibleFinsler.t10_rank_two_differential_operator_hochschild_trace to all
+    q ≥ 2 (for lam = 1), pairs it with the polynomial-projection family at
+    lam = 0, constructs the graded DGA derivation with d^2 = 0 for both
+    lam ∈ F_2, proves the commutative-projection obstruction at lam = 1, and
+    establishes linear independence directly in CobarAlg / hochschildB0 d.
+status:
+  completeness: partial
+  scope: >-
+    CobarTrace.rank_two_hochschild_trace_growth alone is compared. Its inputs
+    are an integer q ≥ 2 and a scalar lam ∈ ZMod 2. No custom axioms or
+    interface records are used. RegistrySolution imports only Mathlib.
+    RegistryChallenge contains one intentional comparison placeholder. The
+    solution and supporting library have no open proofs or custom axioms. The
+    17 declarations of ReversibleFinsler (12 supporting theorems covering
+    analytic, polygon-Morse, Fekete/root-kernel, transfer, cobar/CJY, and
+    dim 2–7 routing engines, plus 5 abstract non-vacuity consistency witnesses)
+    are separate and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      ReversibleFinsler library and authored, proved, and packaged the
+      standalone CobarTrace theorem. Separate Google Gemini and OpenAI Codex
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem extends the algebraic calculation in Lemma 6.3(2) from
+    q ∈ {3, 4} to all integers q ≥ 2, unifies lam = 0 and lam = 1 in a single
+    graded DGA (F_2<a, z, t>, d) with proved d^2 = 0, proves the reduced
+    commutative-projection obstruction at lam = 1, and proves linear
+    independence directly modulo hochschildB0 d = im d + span[A, A] (the
+    subspace of internal boundaries and commutators, i.e., the bar-length-zero
+    projection of total Hochschild boundaries). The higher-bar-length Hochschild
+    chain complex, Adams' cobar quasi-isomorphism to chains on based loops, the
+    identification HH_*(A, d) ~= H_*(Lambda M; F_2) with free-loop homology,
+    Finsler Morse theory, polygon-collar doubling, odd-degree loop transfer,
+    Cohen–Jones–Yan spectral sequences, Theorems 1 and 2, and the 17 supporting
+    ReversibleFinsler declarations remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all four parts of
+    CobarTrace.rank_two_hochschild_trace_growth across both parities of q ≥ 2
+    and both values of lam ∈ F_2, verified the internal-boundary/commutator
+    quotient terminology, and checked scope boundaries against public v1.02
+    Lemma 6.3(2).
+alignment:
+  namespace: CobarTrace
+  statements:
+  - source: >-
+      For any integer q ≥ 2 and any scalar lam ∈ F_2, consider the free
+      associative F_2-algebra CobarAlg = F_2<a, z, t> graded by |a| = 1,
+      |z| = q - 1, |t| = q + 1, with degree-n subspace degSubmodule q n and
+      {a, z}-subalgebra degree-n subspace azDegSubmodule q n. Then there exists
+      a unique F_2-linear derivation d on CobarAlg satisfying d(a) = 0,
+      d(z) = 0, and d(t) = [a, z] + lam * a^q. This derivation satisfies
+      d(d(x)) = 0 on all of CobarAlg, vanishes on degSubmodule q 0, and maps
+      degSubmodule q (n + 1) into degSubmodule q n. When lam = 1: (i) every
+      F_2-algebra homomorphism phi : CobarAlg -> R into a commutative
+      F_2-algebra R killing im d satisfies phi(a)^q = 0, and if R is reduced
+      then phi(a) = 0 and phi maps azDegSubmodule q n into
+      span{(phi z)^(n / (q - 1))} in every degree n; (ii) the explicit 2x2
+      representation rankTwoRep q over F_2[x^2, y] modeling a -> x,
+      z -> y + x^q (d/dx), t -> 0 annihilates im d identically on CobarAlg, its
+      trace rankTwoTrace q vanishes on hochschildB0 d = im d + span[A, A] (the
+      subspace of internal boundaries and commutators), and for every odd j ≥ 1
+      and i ≥ 0 with i + q odd, rankTwoTrace q (a^i z^j) has exact y-degree
+      j - 1 and coefficient 1 at (x^2)^((i + q - 1) / 2) y^(j - 1). For both
+      lam ∈ F_2 and every m ≥ 1, letting N = floor(2m / (q - 1)) + 1, the
+      floor(N / 2) odd indices 1 ≤ j ≤ floor(2m / (q - 1)) (empty when
+      2m < q - 1) give d-cycles a^(2m - (q - 1) j) z^j in azDegSubmodule q (2m)
+      whose classes in CobarAlg / hochschildB0 d are linearly independent over
+      F_2 (and when lam = 0, all N indices 0 ≤ j ≤ floor(2m / (q - 1)) are
+      linearly independent modulo hochschildB0 d), with floor(N / 2) unbounded
+      as m -> infinity.
+    lean: CobarTrace.rank_two_hochschild_trace_growth
+    module: RegistryChallenge
+    status: proved

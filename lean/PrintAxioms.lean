@@ -1,0 +1,59 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import ReversibleFinsler
+import RegistrySolution
+
+#check @CobarTrace.rank_two_hochschild_trace_growth
+#print axioms CobarTrace.rank_two_hochschild_trace_growth
+
+#check @ReversibleFinsler.t01_quadratic_convexity_and_legendre_monotonicity
+#print axioms ReversibleFinsler.t01_quadratic_convexity_and_legendre_monotonicity
+
+#check @ReversibleFinsler.t02_reparametrization_arclength_and_shortening_filling
+#print axioms ReversibleFinsler.t02_reparametrization_arclength_and_shortening_filling
+
+#check @ReversibleFinsler.t03_polygon_momentum_matching_and_k_symmetry
+#print axioms ReversibleFinsler.t03_polygon_momentum_matching_and_k_symmetry
+
+#check @ReversibleFinsler.t04_damped_series_blending_and_k_collar_mollification
+#print axioms ReversibleFinsler.t04_damped_series_blending_and_k_collar_mollification
+
+#check @ReversibleFinsler.t05_fekete_index_iteration_and_root_kernels
+#print axioms ReversibleFinsler.t05_fekete_index_iteration_and_root_kernels
+
+#check @ReversibleFinsler.t06_ud_sr_and_finite_prime_obstruction_assembly
+#print axioms ReversibleFinsler.t06_ud_sr_and_finite_prime_obstruction_assembly
+
+#check @ReversibleFinsler.t07_hp2_op2_suspension_hopf_arithmetic_and_reverse_transfer
+#print axioms ReversibleFinsler.t07_hp2_op2_suspension_hopf_arithmetic_and_reverse_transfer
+
+#check @ReversibleFinsler.t08_finite_cover_descent_and_theorem1_assembly
+#print axioms ReversibleFinsler.t08_finite_cover_descent_and_theorem1_assembly
+
+#check @ReversibleFinsler.t09_minimal_cobar_hochschild_descent_and_poly_projection
+#print axioms ReversibleFinsler.t09_minimal_cobar_hochschild_descent_and_poly_projection
+
+#check @ReversibleFinsler.t10_rank_two_differential_operator_hochschild_trace
+#print axioms ReversibleFinsler.t10_rank_two_differential_operator_hochschild_trace
+
+#check @ReversibleFinsler.t11_dim7_cobar_e2_collapse_and_cjy_five_squarings
+#print axioms ReversibleFinsler.t11_dim7_cobar_e2_collapse_and_cjy_five_squarings
+
+#check @ReversibleFinsler.t12_dim2_to_7_exhaustive_routing_and_theorem2_assembly
+#print axioms ReversibleFinsler.t12_dim2_to_7_exhaustive_routing_and_theorem2_assembly
+
+#check @ReversibleFinsler.nv_filtered_filling_system_nonempty
+#print axioms ReversibleFinsler.nv_filtered_filling_system_nonempty
+
+#check @ReversibleFinsler.nv_obstruction_data_nonempty
+#print axioms ReversibleFinsler.nv_obstruction_data_nonempty
+
+#check @ReversibleFinsler.nv_theorem1_context_nonempty
+#print axioms ReversibleFinsler.nv_theorem1_context_nonempty
+
+#check @ReversibleFinsler.nv_dim7_cjy_data_nonempty
+#print axioms ReversibleFinsler.nv_dim7_cjy_data_nonempty
+
+#check @ReversibleFinsler.nv_dim2_to_7_profiles_nonempty
+#print axioms ReversibleFinsler.nv_dim2_to_7_profiles_nonempty

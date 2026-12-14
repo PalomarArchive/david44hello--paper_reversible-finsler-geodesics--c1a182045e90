@@ -1,21 +1,16 @@
-# Reversible Finsler Metrics Guarantee Infinitely Many Closed Geodesics on Projective Spaces and Exotic Spheres
+# Rank-two differential-operator Hochschild trace and minimal cobar linear lower bounds over `𝔽₂`
 
-Author: Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+For a minimal noncommutative cobar algebra `CobarAlg = 𝔽₂⟨a, z, t⟩` with `|a| = 1`, `|z| = q - 1`, `|t| = q + 1`, and differential `d a = 0`, `d z = 0`, `d t = [a, z] + lam • a^q`, every commutative reduced algebra projection killing `im d` collapses the `{a, z}`-subalgebra to dimension at most `1` per degree when `lam = 1`. Lean proves that a noncommutative `2 × 2` differential-operator Hochschild trace over `𝔽₂[x², y]` overcomes this obstruction to establish unbounded linear lower bounds modulo internal boundaries and commutators for `lam = 1`, while the polynomial projection establishes the full cycle family for `lam = 0`, across every `q ≥ 2`, extending the algebraic calculation in [Lemma 6.3(2)](https://doi.org/10.5281/zenodo.25177380).
 
-## Paper (`v1.02`)
+| Parameter | Verified result |
+|---|---|
+| All `q ≥ 2`, `lam ∈ 𝔽₂` | Existence, uniqueness among derivations, degree-`-1` homogeneity, and `d ∘ d = 0` for the differential `d` with `d a = 0`, `d z = 0`, `d t = [a, z] + lam • a^q`. |
+| `lam = 1` (obstruction) | Every commutative `𝔽₂`-algebra map `φ` killing `im d` satisfies `φ a ^ q = 0`; when `R` is reduced, `φ a = 0` and `φ(azDegSubmodule q n)` has dimension at most `1` in every degree `n`. |
+| `lam = 1` (rank-two trace) | The `2 × 2` representation `rankTwoRep q` (`a ↦ x`, `z ↦ y + x^q (d/dx)`, `t ↦ 0`) kills `im d` identically; its trace `rankTwoTrace q` vanishes on `hochschildB0 d = im d ⊔ span [A, A]` (internal boundaries and commutators, i.e., the bar-length-zero projection of total Hochschild boundaries) and has exact leading `y`-degree `j - 1` on `a^i z^j` for odd `j` and odd `i + q`. |
+| All `q ≥ 2`, `lam ∈ 𝔽₂`, `m ≥ 1` | Letting `N := ⌊2m / (q - 1)⌋ + 1`, the `⌊N / 2⌋` odd-`j` cycle words `a^(2m - (q - 1) j) z^j` (empty when `2m < q - 1`; full `N`-word family at `lam = 0`) are linearly independent over `𝔽₂` in `CobarAlg ⧸ hochschildB0 d`, growing without bound as `m → ∞`. |
 
-- **Standalone paper (`v1.02`, 31 pages, 3 figures, 1 summary table, dated December 13, 2026):**
-  - Proves that every smooth, strongly convex, reversible Finsler metric on a closed smooth manifold finitely covered by a simply connected manifold admitting a mod-two homology equivalence in either direction with a simply connected compact rank-one symmetric space ($S^n$, $\mathbb{C}\mathbb{P}^m$, $\mathbb{H}\mathbb{P}^m$, or $\mathbb{O}\mathbb{P}^2$) carries infinitely many geometrically distinct prime closed geodesics, with no curvature, pinching, genericity, or nondegeneracy assumption.
-  - Establishes the unrestricted reversible Finsler closed geodesic theorem across all projective spaces, exotic spheres, smooth homotopy rank-one spaces, simply connected mod-two cohomology spheres, $\mathbb{C}\mathbb{P}^m$'s, $\mathbb{H}\mathbb{P}^2$'s, and $\mathbb{O}\mathbb{P}^2$'s, and all their finite quotients, bypassing the non-$C^2$ Finsler energy via global quadratic convexity across zero velocity, $C^1$ finite-even-polygon Morse theory with smooth $K$-invariant collar doubling, and odd-degree mod-two loop-space transfer.
-  - Combines this with minimal mod-two cobar models, a rank-two differential-operator Hochschild trace over $\mathbb{F}_2[x^2, y]$, and characteristic-two Cohen–Jones–Yan spectral-sequence squaring to prove the same unrestricted theorem for every closed smooth manifold of dimension $2 \le n \le 7$ with finite fundamental group (arbitrary torsion, arbitrary orientability) and every closed $3$-manifold, reaching Katok's sharp irreversibility barrier.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-  - **Preprints:** Zenodo Concept DOI [`https://doi.org/10.5281/zenodo.25177380`](https://doi.org/10.5281/zenodo.25177380) (v1.02 record `10.5281/zenodo.25177381`); Hexagon [`https://hexagonmath.org/2612.01952`](https://hexagonmath.org/2612.01952) (`hexagon:2612.01952`).
+The sole comparison covers `CobarTrace.rank_two_hochschild_trace_growth`. The higher-bar-length Hochschild complex, Adams' cobar quasi-isomorphism to chains on based loops, the identification of Hochschild homology with free-loop homology, Finsler Morse theory, polygon-collar doubling, odd-degree loop transfer, Cohen–Jones–Yan spectral sequences, and the manifold closed-geodesic theorems remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 17 separate declarations (12 supporting theorems and 5 abstract non-vacuity consistency witnesses).
 
-## What is in this repository
-
-- `paper/Goel_reversible_finsler_geodesics.pdf` — frozen PDF of `v1.02` (MD5 `0d27362b3820460c95ba4fb3a8f264af`, SHA-256 `493ddb6caf12a2cbc84464eee5da3afcd8bdbc1ba39297470ec99a42972354a0`).
-- `tex/goel_reversible_finsler_v1.02.tex` — standalone public LaTeX source (MD5 `feab6ae03abd72e4ac4fdead8e9aab84`, compiles cleanly with `pdflatex` with all figures inlined).
-
-## Rights
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
